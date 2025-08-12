@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/?retryWrites=true&w=majority&appName=Governance-AI';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://kandurganesh:8099542777@cluster0.qbsvu5p.mongodb.net/rackfort?retryWrites=true&w=majority&appName=Cluster0';
 
 const connectDB = async () => {
   try {

@@ -8,6 +8,9 @@ import templateResponsesRouter from "./routes/templateResponses.js";
 import riskMatrixResultsRouter from "./routes/riskMatrixResults.js";
 import questionnaireRouter from "./routes/questionnaire.js";
 
+import session from "express-session";
+import passport from "passport";
+import googleAuthRoutes from './middleware/googleauth.js';
 const app = express();
 
 // Connect to MongoDB
@@ -18,6 +21,20 @@ app.use(cors());
 app.use(express.json());
 app.use(requestLogger);
 
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    secure: false,
+    httpOnly: true,
+  }
+}));
+
+app.use(passport.initialize());
+app.use(passport.session());
+
+app.use('/', googleAuthRoutes);
 // Routes
 app.use('/auth', authRouter);
 app.use('/templates', templatesRouter);

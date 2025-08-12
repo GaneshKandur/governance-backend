@@ -16,9 +16,15 @@ const userSchema = new mongoose.Schema({
     trim: true,
     match: [/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/, 'Please enter a valid email']
   },
+   googleId: {
+    type: String, // <-- this field must exist
+    default: null
+  },
   password: {
     type: String,
-    required: [true, 'Password is required'],
+    required: function () {
+    return !this.googleId;
+    },
     minlength: [6, 'Password must be at least 6 characters long']
   },
   role: {
